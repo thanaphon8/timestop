@@ -24,3 +24,103 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== Stop Time Game ===== */
+html,
+body {
+  background: #000;
+  overflow: hidden;
+}
+
+/* กรอบสีน้ำตาลทองรองหลอดไฟ */
+.frame-rail {
+  --t: calc(var(--b, 16px) + var(--g, 0.6vmin) * 2);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: var(--t);
+  background: linear-gradient(
+    135deg,
+    #4a2806 0%,
+    #8a5a14 18%,
+    #d9a441 35%,
+    #f6d98a 50%,
+    #d9a441 65%,
+    #8a5a14 82%,
+    #4a2806 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.frame-line {
+  position: absolute;
+  inset: calc(var(--b, 16px) + var(--g, 0.6vmin) * 2);
+  pointer-events: none;
+  border: 0.3vmin solid #f6d98a;
+  box-shadow: 0 0 1.2vmin rgba(246, 217, 138, 0.6);
+}
+
+.bulb {
+  width: var(--b, 16px);
+  height: var(--b, 16px);
+  flex: none;
+  border-radius: 9999px;
+  background: #fff6c0;
+  box-shadow: 0 0 1.8vmin 0.6vmin rgba(255, 226, 110, 0.95);
+}
+
+.frame-idle .bulb {
+  animation: bulb-chase 2.4s linear infinite;
+  animation-delay: calc(var(--p) * -0.8s);
+}
+
+.frame-running .bulb {
+  animation: bulb-chase 0.9s linear infinite;
+  animation-delay: calc(var(--p) * -0.3s);
+}
+
+.frame-stopped .bulb {
+  animation: bulb-flash 0.5s steps(1, end) infinite;
+}
+
+@keyframes bulb-chase {
+  0%,
+  33.3% {
+    background: #fff6c0;
+    box-shadow: 0 0 1.8vmin 0.6vmin rgba(255, 226, 110, 0.95);
+  }
+  33.4%,
+  100% {
+    background: #9a6200;
+    box-shadow: none;
+  }
+}
+
+@keyframes bulb-flash {
+  0%,
+  49.9% {
+    background: #fff6c0;
+    box-shadow: 0 0 1.8vmin 0.6vmin rgba(255, 226, 110, 0.95);
+  }
+  50%,
+  100% {
+    background: #9a6200;
+    box-shadow: none;
+  }
+}
+
+.seg {
+  filter: drop-shadow(0 0 1vmin rgba(255, 0, 0, 0.95));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none !important;
+  }
+}
